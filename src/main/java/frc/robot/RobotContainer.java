@@ -4,45 +4,40 @@
 
 package frc.robot;
 
-import frc.robot.Constants.OperatorConstants;
-import frc.robot.commands.Autos;
-import frc.robot.commands.ExampleCommand;
-import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.flywheel;
 import frc.robot.subsystems.hoodcontroller;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.subsystems.Turret;
 
-
-
-/**
- * This class is where the bulk of the robot should be declared. Since Command-based is a
- * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
- * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
- * subsystems, commands, and trigger mappings) should be declared here.
- */
 public class RobotContainer {
-    
+  
+  //The driver will always be in port 0, this also needs to be true in DriverStation! Operator will be Port 1!
   private final CommandXboxController driver = new CommandXboxController(0);
-  private final flywheel Fly = new flywheel();
-  private final hoodcontroller hood = new hoodcontroller();
-  private final Turret turret = new Turret();
+
+  //Subsystem Setup References: This calls and sets up all the subsystem configs for the motors, along with beginning periodic functions
+  private final flywheel Fly = new flywheel();  //Flywheel Subsystem File
+  private final hoodcontroller hood = new hoodcontroller(); //HoodController Subsystem File
+  private final Turret turret = new Turret(); //Turret Subsystem FIle
+
+  //This function is the core of the robot, this is called every 20 milliseconds
   public RobotContainer() {
-      configureBindings();
+    //We will make a function to store out button inputs, this is done for cleaner code only.
+    configureBindings();
   }
 
+  //All button inputs are kept here!
   private void configureBindings() {
-      //Press a button on the controller to spin the motor
-      driver.a().onTrue(Commands.run(() -> Fly.runSpinMotor(), Fly));
-      driver.a().onFalse(Commands.run(() -> Fly.runStopSpinMotor(), Fly));
+      //A button calls the Flywheel subsystem Command we made before, the sequence will continue once the "whileTrue" turns false
+      driver.a().whileTrue(Fly.SpinFlyMotor());
 
+      //X Button calls the Hood sybsystem Command, it will change by the step ammount in a pos direction
       driver.x().onTrue(hood.stepUp());
+      //B Button calls the Hood sybsystem Command, it will change by the step ammount in a neg direction
       driver.b().onTrue(hood.stepDown());
 
+      //When Right Bumper is Pressed (not held), turn the robot to the right
       driver.rightBumper().onTrue(turret.runRightTurn());
+      //When Left Bumper is Pressed (not held), turn the robot to the left
       driver.leftBumper().onTrue(turret.runLeftTurn());
   }
 
