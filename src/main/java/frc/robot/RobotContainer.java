@@ -7,6 +7,7 @@ package frc.robot;
 import frc.robot.subsystems.flywheel;
 import frc.robot.subsystems.hoodcontroller;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.BlinkinLED;
 import frc.robot.subsystems.Turret;
 
 public class RobotContainer {
@@ -18,6 +19,7 @@ public class RobotContainer {
   private final flywheel Fly = new flywheel();  //Flywheel Subsystem File
   private final hoodcontroller hood = new hoodcontroller(); //HoodController Subsystem File
   private final Turret turret = new Turret(); //Turret Subsystem FIle
+  private final BlinkinLED blinken = new BlinkinLED(); //LED Subsystem File
 
   //This function is the core of the robot, this is called every 20 milliseconds
   public RobotContainer() {
@@ -27,7 +29,7 @@ public class RobotContainer {
 
   //All button inputs are kept here!
   private void configureBindings() {
-      //A button calls the Flywheel subsystem Command we made before, the sequence will continue once the "whileTrue" turns false
+      //A button calls the Flywheel subsystem Command we made before, the sequence will continue until the "whileTrue" turns false
       driver.a().whileTrue(Fly.SpinFlyMotor());
 
       //X Button calls the Hood sybsystem Command, it will change by the step ammount in a pos direction
@@ -39,6 +41,13 @@ public class RobotContainer {
       driver.rightBumper().onTrue(turret.runRightTurn());
       //When Left Bumper is Pressed (not held), turn the robot to the left
       driver.leftBumper().onTrue(turret.runLeftTurn());
+    
+      //LED Lights Up by the Up Dpad
+      driver.povUp().onTrue(blinken.runRed());
+      //LED Lights Left by the Up Dpad
+      driver.povLeft().onTrue(blinken.runGreen());
+      //LED Lights Right by the Up Dpad
+      driver.povRight().onTrue(blinken.runBlue());
   }
 
 }
