@@ -26,7 +26,7 @@ public class hoodcontroller extends SubsystemBase {
         TalonFXConfiguration config = new TalonFXConfiguration();
 
         config.Slot0.kP = 2; //kP = how strongly the motor pushes toward the target.
-        config.Slot0.kD = 0; //kD = if the motor shakes then tuen this by 0.1
+        config.Slot0.kD = 0; //kD = if the motor shakes then turn this by 0.1
 
         //Which way is forward? This may need to change depending how the motor is setup!
         config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;

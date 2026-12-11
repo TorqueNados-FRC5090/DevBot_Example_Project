@@ -7,7 +7,8 @@ package frc.robot;
 import frc.robot.subsystems.flywheel;
 import frc.robot.subsystems.hoodcontroller;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.subsystems.BlinkinLED;
+import frc.robot.subsystems.CANdiSensor;
+import frc.robot.subsystems.CANdleLED;
 import frc.robot.subsystems.Turret;
 
 public class RobotContainer {
@@ -19,7 +20,9 @@ public class RobotContainer {
   private final flywheel Fly = new flywheel();  //Flywheel Subsystem File
   private final hoodcontroller hood = new hoodcontroller(); //HoodController Subsystem File
   private final Turret turret = new Turret(); //Turret Subsystem FIle
-  private final BlinkinLED blinken = new BlinkinLED(); //LED Subsystem File
+  private final CANdleLED candle = new CANdleLED(); //LED Subsystem File
+  //The CANdi Sensor although is not being used later in this code currently, it still needs to be referenced here for "void periodic" to work
+  private final CANdiSensor ObjSensor = new CANdiSensor(); //Distance/Object Subsystem File
 
   //This function is the core of the robot, this is called every 20 milliseconds
   public RobotContainer() {
@@ -42,12 +45,13 @@ public class RobotContainer {
       //When Left Bumper is Pressed (not held), turn the robot to the left
       driver.leftBumper().onTrue(turret.runLeftTurn());
     
-      //LED Lights Up by the Up Dpad
-      driver.povUp().onTrue(blinken.runRed());
-      //LED Lights Left by the Up Dpad
-      driver.povLeft().onTrue(blinken.runGreen());
-      //LED Lights Right by the Up Dpad
-      driver.povRight().onTrue(blinken.runBlue());
+      //LED Lights Up, turns it red
+      driver.povUp().onTrue(candle.runRed());
+      //LED Lights Left, turns it green
+      driver.povLeft().onTrue(candle.runGreen());
+      //LED Lights Right, turns it blue
+      driver.povRight().onTrue(candle.runBlue());
+      //LED Lights Down, turns leds off
+      driver.povDown().onTrue(candle.runOff());
   }
-
 }
